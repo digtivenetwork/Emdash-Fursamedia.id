@@ -47,3 +47,12 @@ See the [Cloudflare variant](../starter-cloudflare) for a version that deploys t
 
 - [All templates](../)
 - [EmDash documentation](https://docs.emdashcms.com/)
+
+## Deployment
+
+- Live site: https://fursamedia.id
+- Host: Hostinger (Node.js 24, Astro SSR)
+- Repo: https://github.com/digtivenetwork/Emdash-Fursamedia.id
+- Every push to `main` builds and deploys the site.
+- Persistent data (not overwritten by deploys): `/home/u624248332/domains/fursamedia.id/emdash.db` and `/home/u624248332/domains/fursamedia.id/uploads`.
+
