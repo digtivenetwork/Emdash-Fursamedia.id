@@ -382,6 +382,7 @@ const nav = [
 
 			html {
 				scroll-behavior: smooth;
+				overflow-x: hidden;
 			}
 
 			body {
@@ -614,7 +615,7 @@ const nav = [
 
 			.fm-lead {
 				margin: clamp(16px, 1.3vw, 25px) 0 0;
-				max-width: 810px;
+				max-width: 770px;
 				font-size: clamp(17px, 1.46vw, 28px);
 				line-height: 1.34;
 				color: #1c1f27;
@@ -1099,7 +1100,7 @@ const nav = [
 
 			.fm-cta__person {
 				position: absolute;
-				left: 21%;
+				left: 19%;
 				bottom: 0;
 				width: 29%;
 				height: auto;
@@ -1108,7 +1109,7 @@ const nav = [
 
 			.fm-cta__copy {
 				position: absolute;
-				left: 45%;
+				left: 48%;
 				top: 50%;
 				transform: translateY(-50%);
 				width: 50%;
@@ -1437,7 +1438,7 @@ const nav = [
 				.fm-cta__blob {
 					aspect-ratio: auto;
 					padding: 56px 48px;
-					background: url("/assets/bg1.png") center / 100% 100% no-repeat;
+					background: #0a53f5 url("/assets/bg1.png") center / cover no-repeat;
 				}
 
 				.fm-cta__bg {
@@ -1468,8 +1469,14 @@ const nav = [
 				}
 
 				.fm-hero {
+					display: flex;
+					flex-direction: column;
 					padding-top: clamp(120px, 15vw, 160px);
 					padding-bottom: 24px;
+				}
+
+				.fm-hero__inner {
+					order: 1;
 				}
 
 				.fm-hero__copy {
@@ -1477,11 +1484,12 @@ const nav = [
 				}
 
 				.fm-hero__art {
+					order: 2;
 					position: relative;
 					top: auto;
 					right: auto;
-					width: 126%;
-					margin: 28px 0 0 -13%;
+					width: 100%;
+					margin: 24px 0 0;
 				}
 
 				.fm-float {
@@ -1593,8 +1601,8 @@ const nav = [
 					border-radius: 28px;
 				}
 
-				.fm-perform {
-					border-width: 2px;
+				.fm-perform::before {
+					padding: 2px;
 				}
 
 				.fm-footer__grid {
@@ -1723,6 +1731,10 @@ const nav = [
 		</script>
 	</body>
 </html>
+
+
+
+
 
 
 
