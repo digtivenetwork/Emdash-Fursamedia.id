@@ -1,0 +1,40 @@
+<svg width="439" height="389" viewBox="0 0 439 389" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_2742_1335" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="439" height="377">
+<rect width="439" height="377" rx="40" fill="url(#paint0_linear_2742_1335)"/>
+</mask>
+<g mask="url(#mask0_2742_1335)">
+<rect width="439" height="377" rx="40" fill="url(#paint1_linear_2742_1335)"/>
+<g filter="url(#filter0_d_2742_1335)">
+<circle cx="470.5" cy="355.5" r="168.5" fill="url(#paint2_radial_2742_1335)"/>
+</g>
+<circle cx="398.5" cy="497.5" r="210.5" fill="url(#paint3_radial_2742_1335)"/>
+</g>
+<defs>
+<filter id="filter0_d_2742_1335" x="242" y="127" width="457" height="457" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="30"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2742_1335"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2742_1335" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_2742_1335" x1="219.5" y1="0" x2="219.5" y2="377" gradientUnits="userSpaceOnUse">
+<stop stop-color="#01337C"/>
+<stop offset="1" stop-color="#00205B"/>
+</linearGradient>
+<linearGradient id="paint1_linear_2742_1335" x1="219.5" y1="0" x2="219.5" y2="377" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFBD43"/>
+<stop offset="1" stop-color="#FF6200"/>
+</linearGradient>
+<radialGradient id="paint2_radial_2742_1335" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470.5 355.5) rotate(90) scale(168.5)">
+<stop offset="0.307692" stop-color="#FD8522"/>
+<stop offset="1" stop-color="#FDA722"/>
+</radialGradient>
+<radialGradient id="paint3_radial_2742_1335" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(398.5 497.5) rotate(90) scale(210.5)">
+<stop offset="0.307692" stop-color="#FD8522"/>
+<stop offset="1" stop-color="#FDA722"/>
+</radialGradient>
+</defs>
+</svg>
