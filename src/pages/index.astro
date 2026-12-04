@@ -1,650 +1,1714 @@
 ---
-import Landing from "../layouts/Landing.astro";
+// Fursa Media — landing page
+const services = [
+	{
+		n: "01",
+		card: "card1.svg",
+		icon: "ico5.png",
+		title: "Digital Marketing Strategy",
+		text: "Turn insights into a clear and measurable growth plan.",
+	},
+	{
+		n: "02",
+		card: "card2.svg",
+		icon: "ico6.png",
+		title: "Social Media Management & KOL Collaboration",
+		text: "Grow brand awareness and engagement with the right voices.",
+	},
+	{
+		n: "03",
+		card: "card3.svg",
+		icon: "ico7.png",
+		title: "Creative Production",
+		text: "Turn insights into a clear and measurable growth plan.",
+	},
+	{
+		n: "04",
+		card: "card4.svg",
+		icon: "ico8.png",
+		title: "Paid Media Management",
+		text: "Plan, run, and optimize performance across multiple digital channels.",
+	},
+	{
+		n: "05",
+		card: "card5.svg",
+		icon: "ico9.png",
+		title: "Digital Ecosystem & Technology Development",
+		text: "Build scalable digital platforms that support your growth.",
+	},
+	{
+		n: "06",
+		card: "card6.svg",
+		icon: "ico10.png",
+		title: "Campaign Consulting & Brand Solutions",
+		text: "From campaign ideation to execution, tailored for your business goals.",
+	},
+];
+
+const stats = [
+	{ icon: "ico1.svg", value: "10+", label: "Brands & Partners\nCollaborated" },
+	{ icon: "ico2.svg", value: "1,500+", label: "Creative Assets\nProduced" },
+	{ icon: "ico3.svg", value: "250M+", label: "Total Campaign\nViews & Reach" },
+	{ icon: "ico4.svg", value: "30%+", label: "Average Performance\nImprovement" },
+];
+
+const videos = [
+	{ img: "thumbnail1.jpg", title: "Behind The Scenes", time: "05:10" },
+	{ img: "thumbnail2.jpg", title: "Viral TikTok & Reels Highlights", time: "01:10" },
+	{ img: "thumbnail3.jpg", title: "Product Launch Campaign", time: "01:10" },
+];
+
+const nav = [
+	{ label: "Home", href: "#top", active: true },
+	{ label: "About", href: "#", soon: true },
+	{ label: "Services", href: "#services" },
+	{ label: "Our Work", href: "#work" },
+	{ label: "Insight", href: "#", soon: true },
+	{ label: "Career", href: "#", soon: true },
+	{ label: "Contact", href: "#contact" },
+];
 ---
 
-<Landing
-	title="Fursa Media — Learn. Find. Verify. Decide"
-	description="Telusuri informasi broker di Indonesia, termasuk profil, status perizinan, dan produk yang ditawarkan. Berbasis data regulator dan bursa resmi."
->
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Fursa Media — Integrated Creative Marketing & Digital Growth Solutions</title>
+		<meta
+			name="description"
+			content="Fursa Media is an integrated creative marketing agency that combines strategy, creativity, and digital execution to grow modern brands."
+		/>
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="icon" href="/assets/logo-fursapedia.svg" type="image/svg+xml" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<a class="fm-skip" href="#main">Skip to content</a>
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-starfield" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <h1 id="heroTitle">Learn. Find. Verify. Decide</h1>
-        <div class="hero-glow" aria-hidden="true"></div>
+		<header class="fm-header" id="top">
+			<div class="fm-container fm-header__inner">
+				<a class="fm-logo" href="#top" aria-label="Fursa Media home">
+					<img src="/assets/logo-fursapedia.svg" width="225" height="40" alt="Fursa Media" />
+				</a>
 
-        <form class="hero-search" action="#direktori" role="search">
-          <img class="search-star" src="/assets/icons/icon-star-gray.svg" alt="" width="34" height="34" />
-          <label class="sr-only" for="heroSearch">Cari broker</label>
-          <input id="heroSearch" type="search" placeholder="Ketik nama broker, nomor izin, atau domain website" autocomplete="off" />
-          <button class="btn btn-primary hero-cta" type="submit">
-            Cek Broker
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.2 16.2L21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          </button>
-        </form>
+				<nav class="fm-nav" aria-label="Primary">
+					{nav.map((item) => (
+						<a
+							class:list={["fm-nav__link", { "is-active": item.active }]}
+							href={item.href}
+							data-soon={item.soon ? "true" : undefined}
+						>
+							{item.label}
+						</a>
+					))}
+				</nav>
 
-        <div class="hero-quick">
-          <div class="quick-label">
-            <img src="/assets/icons/icon-badge-yellow-sparkle.svg" alt="" width="42" height="30" />
-            <span>Cek Cepat</span>
-          </div>
-          <div class="quick-chips">
-            <a href="#direktori">Broker Berizin Bappebti</a>
-            <a href="#direktori">Anggota JFX</a>
-            <a href="#direktori">Anggota ICDX</a>
-            <a href="#summary">Broker dengan Peringatan</a>
-          </div>
-        </div>
+				<button class="fm-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+					<span></span><span></span><span></span>
+				</button>
+			</div>
 
-        <p class="hero-copy">
-          Telusuri informasi broker di Indonesia, termasuk profil, status perizinan, dan produk yang ditawarkan.<br />
-          <span>Berbasis data regulator dan bursa resmi.</span>
-        </p>
-      </div>
-    </section>
+			<div class="fm-mobile" id="mobile-menu" hidden>
+				<nav class="fm-mobile__nav" aria-label="Mobile">
+					{nav.map((item) => (
+						<a
+							href={item.href}
+							data-soon={item.soon ? "true" : undefined}
+							class:list={{ "is-active": item.active }}
+						>
+							{item.label}
+						</a>
+					))}
+				</nav>
+			</div>
+		</header>
 
-    <!-- ============ RINGKASAN DATA ============ -->
-    <section class="section summary" id="summary" aria-labelledby="summaryTitle">
-      <div class="container">
-        <h2 class="section-title center" id="summaryTitle">Ringkasan Data Fursa Media</h2>
-        <div class="summary-grid">
-          <article class="stat-dark">
-            <div class="stat-head">
-              <span class="stat-label">Broker terdaftar</span>
-              <strong class="stat-number">68</strong>
-            </div>
-            <p class="stat-note">68 berizin Bappebti aktif</p>
-            <img class="stat-dots" src="/assets/images/decoration-broker-dots.svg" alt="" aria-hidden="true" />
-            <a class="stat-cta light" href="#summary">
-              Bandingkan Broker
-              <span class="arrow-circle dark-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 16V7H8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-            </a>
-          </article>
+		<main id="main">
+			<section class="fm-hero">
+				<div class="fm-hero__art" aria-hidden="true">
+					<img class="fm-hero__img" src="/assets/img-hero.png" alt="" width="1346" height="1196" />
+					<img class="fm-float fm-float--1" src="/assets/float1.svg" alt="" width="164" height="65" />
+					<img class="fm-float fm-float--2" src="/assets/float2.svg" alt="" width="166" height="65" />
+					<img class="fm-float fm-float--3" src="/assets/float3.svg" alt="" width="183" height="65" />
+					<img class="fm-float fm-float--4" src="/assets/float4.svg" alt="" width="173" height="65" />
+				</div>
 
-          <div class="summary-stack">
-            <article class="stat-light stat-sources">
-              <div class="stat-head">
-                <span class="stat-label">Sumber data resmi</span>
-                <strong class="stat-number">05</strong>
-              </div>
-              <div class="source-chips">
-                <span>BAPPEBTI</span><span>JFX</span><span>ICDX</span><span>KBI</span><span>ICH</span>
-              </div>
-            </article>
+				<div class="fm-container fm-hero__inner">
+					<div class="fm-hero__copy">
+						<p class="fm-eyebrow">
+							<span class="fm-eyebrow__line" aria-hidden="true"></span>
+							Integrated Creative Marketing &amp; Digital Growth Solutions
+						</p>
 
-            <article class="stat-light stat-updated">
-              <div class="updated-head">
-                <img src="/assets/images/decoration-status-halo.svg" alt="" width="26" height="26" />
-                <span>Data diperbarui</span>
-              </div>
-              <strong>17 Nov 2026</strong>
-              <a href="#summary">Lihat metodologi verifikasi</a>
-            </article>
-          </div>
+						<h1 class="fm-h1">
+							Think Strategically.<br />
+							<span class="fm-h1__grad">Create Differently.</span>
+						</h1>
 
-          <div class="summary-stack">
-            <article class="stat-light stat-warning">
-              <div class="stat-head">
-                <span class="stat-label">Peringatan aktif</span>
-                <strong class="stat-number">43</strong>
-              </div>
-              <p class="stat-note">Izin dicabut atau tidak ditemukan didata regulator</p>
-              <a class="stat-cta dark" href="#summary">
-                Lihat Daftar
-                <span class="arrow-circle light-arrow" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 16V7H8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </a>
-            </article>
+						<p class="fm-lead">
+							We help brands grow with data-driven strategy, impactful creativity, and multi-channel digital
+							execution — built for real business results.
+						</p>
 
-            <article class="stat-navy">
-              <span>Cek Broker<br />Sekarang</span>
-              <span class="arrow-circle light-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 16V7H8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+						<a class="fm-btn fm-btn--primary" href="#contact">
+							Get in Touch
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+							</svg>
+						</a>
+					</div>
+				</div>
+			</section>
 
-    <!-- ============ APA YANG BISA DIPERIKSA ============ -->
-    <section class="section checks" id="checks" aria-labelledby="checksTitle">
-      <div class="container">
-        <h2 class="section-title" id="checksTitle">Apa yang Bisa Anda Periksa di Fursa Media?</h2>
-        <div class="check-row" id="checkRow">
-          <button class="check-card" type="button" data-index="0" aria-expanded="false">
-            <span class="check-num">01</span>
-            <span class="check-vertical">Kenali Broker Sebelum Memilih</span>
-            <span class="check-expanded">
-              <span class="check-icon"><img src="/assets/icons/illustration-identitas-perusahaan-blue.svg" alt="" width="66" height="73" /></span>
-              <span class="check-content">
-                <span class="check-title">Kenali Broker Sebelum Memilih</span>
-                <span class="check-desc">Panduan singkat memilih broker sebelum membuka akun trading.</span>
-              </span>
-            </span>
-          </button>
+			<section class="fm-clients">
+				<div class="fm-container">
+					<div class="fm-clients__row">
+						<h2 class="fm-h2 fm-h2--rule">Our Valued Clients</h2>
+						<span class="fm-clients__divider" aria-hidden="true"></span>
+						<ul class="fm-clients__logos" aria-label="Clients">
+							<li class="fm-client fm-client--pro">
+								<span class="fm-client__pro">Pro</span>
+								<span class="fm-client__pro-sub">Like a Pro</span>
+							</li>
+							<li class="fm-client"><img src="/assets/clients-markets4you-logo.svg" alt="markets4you" /></li>
+							<li class="fm-client"><img src="/assets/clients-DF luxe-black.svg" alt="DF Luxe" /></li>
+							<li class="fm-client"><img src="/assets/clients-FXPro-logo.svg" alt="FxPro" /></li>
+							<li class="fm-client fm-client--m" aria-hidden="true"><span>m</span></li>
+						</ul>
+					</div>
 
-          <button class="check-card active" type="button" data-index="1" aria-expanded="true">
-            <span class="check-num">02</span>
-            <span class="check-vertical">Identitas Perusahaan</span>
-            <span class="check-expanded">
-              <span class="check-icon"><img src="/assets/icons/illustration-identitas-perusahaan-blue.svg" alt="" width="66" height="73" /></span>
-              <span class="check-content">
-                <span class="check-title">Identitas Perusahaan</span>
-                <span class="check-desc">Nama badan hukum, brand, dan informasi perusahaan broker.</span>
-              </span>
-            </span>
-          </button>
+					<ul class="fm-stats">
+						{stats.map((s) => (
+							<li class="fm-stat">
+								<img class="fm-stat__icon" src={`/assets/${s.icon}`} alt="" width="56" height="56" loading="lazy" />
+								<div>
+									<strong class="fm-stat__value">{s.value}</strong>
+									<span class="fm-stat__label">{s.label}</span>
+								</div>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
 
-          <button class="check-card" type="button" data-index="2" aria-expanded="false">
-            <span class="check-num">03</span>
-            <span class="check-vertical">Status Legalitas</span>
-            <span class="check-expanded">
-              <span class="check-icon"><img src="/assets/icons/illustration-identitas-perusahaan-blue.svg" alt="" width="66" height="73" /></span>
-              <span class="check-content">
-                <span class="check-title">Status Legalitas</span>
-                <span class="check-desc">Status izin Bappebti, keanggotaan bursa, dan riwayat sanksi.</span>
-              </span>
-            </span>
-          </button>
+			<section class="fm-work" id="work">
+				<div class="fm-container">
+					<div class="fm-work__head">
+						<h2 class="fm-h2 fm-h2--rule">Viral Content Highlights</h2>
+						<div class="fm-work__meta">
+							<span>Real Projects. Real Impact.</span>
+							<div class="fm-arrows">
+								<button class="fm-arrow" type="button" data-carousel="prev" aria-label="Previous highlights">
+									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+										<path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+									</svg>
+								</button>
+								<button class="fm-arrow" type="button" data-carousel="next" aria-label="Next highlights">
+									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+										<path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+									</svg>
+								</button>
+							</div>
+						</div>
+					</div>
 
-          <button class="check-card" type="button" data-index="3" aria-expanded="false">
-            <span class="check-num">04</span>
-            <span class="check-vertical">Bursa &amp; Kliring</span>
-            <span class="check-expanded">
-              <span class="check-icon"><img src="/assets/icons/illustration-identitas-perusahaan-blue.svg" alt="" width="66" height="73" /></span>
-              <span class="check-content">
-                <span class="check-title">Bursa &amp; Kliring</span>
-                <span class="check-desc">Bursa tempat terdaftar dan lembaga kliring yang menaungi dana Anda.</span>
-              </span>
-            </span>
-          </button>
+					<div class="fm-work__track" data-track>
+						{videos.map((v, i) => (
+							<article class="fm-video">
+								<img class="fm-video__img" src={`/assets/${v.img}`} alt="" width="440" height="257" loading="lazy" />
+								<button class="fm-video__play" type="button" data-video={i} aria-label={`Play ${v.title}`}>
+									<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+										<path d="M8 5.5v13l11-6.5z"></path>
+									</svg>
+								</button>
+								<div class="fm-video__bar">
+									<span class="fm-video__title">{v.title}</span>
+									<span class="fm-video__time">{v.time}</span>
+								</div>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
 
-          <button class="check-card" type="button" data-index="4" aria-expanded="false">
-            <span class="check-num">05</span>
-            <span class="check-vertical">Riwayat Verifikasi</span>
-            <span class="check-expanded">
-              <span class="check-icon"><img src="/assets/icons/illustration-identitas-perusahaan-blue.svg" alt="" width="66" height="73" /></span>
-              <span class="check-content">
-                <span class="check-title">Riwayat Verifikasi</span>
-                <span class="check-desc">Jejak verifikasi data dan tanggal pembaruan terakhir tiap broker.</span>
-              </span>
-            </span>
-          </button>
-        </div>
-      </div>
-    </section>
+			<section class="fm-services" id="services">
+				<div class="fm-container">
+					<h2 class="fm-h2 fm-h2--rule">Our Services</h2>
 
-    <!-- ============ DIREKTORI BROKER ============ -->
-    <section class="section directory" id="direktori" aria-labelledby="directoryTitle">
-      <div class="container">
-        <div class="dir-head">
-          <h2 class="section-title" id="directoryTitle">Filter Broker</h2>
-          <p>Atur sesuaikan preferensimu.</p>
-        </div>
+					<div class="fm-services__grid">
+						{services.map((s) => (
+							<article class="fm-service" style={`--card:url('/assets/${s.card}')`}>
+								<span class="fm-service__num" aria-hidden="true">{s.n}</span>
+								<img class="fm-service__icon" src={`/assets/${s.icon}`} alt="" width="72" height="72" loading="lazy" />
+								<h3 class="fm-service__title">{s.title}</h3>
+								<p class="fm-service__text">{s.text}</p>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
 
-        <div class="filter-panel">
-          <div class="filter-search">
-            <div class="search-field">
-              <img src="/assets/icons/icon-search-gray.svg" alt="" width="18" height="18" />
-              <input type="search" placeholder="Cari nama broker atau regulator..." aria-label="Cari nama broker atau regulator" />
-            </div>
-            <span class="filter-hint">Cari berdasarkan nama broker, regulator, atau lisensi.</span>
-          </div>
+			<section class="fm-cta">
+				<div class="fm-container">
+					<div class="fm-cta__blob">
+						<img class="fm-cta__bg" src="/assets/bg1.png" alt="" width="1484" height="861" loading="lazy" />
+						<img class="fm-cta__person" src="/assets/img1.png" alt="" width="500" height="682" loading="lazy" />
+						<div class="fm-cta__copy">
+							<h2 class="fm-cta__title">
+								Campaigns<br />
+								Built to <span class="fm-perform">Perform.</span>
+							</h2>
+							<p class="fm-cta__text">
+								Bold creative direction meets measurable growth crafted to turn attention into real results.
+							</p>
+							<a class="fm-btn fm-btn--light" href="#contact">
+								Get in Touch
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+									<path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+								</svg>
+							</a>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
 
-          <div class="filter-grid">
-            <fieldset class="filter-field">
-              <legend>Komisi trading</legend>
-              <label class="radio"><input type="radio" name="komisi" checked /><span></span>Semua</label>
-              <label class="radio"><input type="radio" name="komisi" /><span></span>Tanpa komisi</label>
-              <label class="radio"><input type="radio" name="komisi" /><span></span>Ada komisi</label>
-            </fieldset>
+		<footer class="fm-footer" id="contact">
+			<div class="fm-container">
+				<div class="fm-footer__grid">
+					<div class="fm-footer__brand">
+						<img class="fm-footer__logo" src="/assets/logo-fursapedia.svg" width="225" height="40" alt="Fursa Media" />
+						<p>
+							An integrated creative marketing agency that combines strategy, creativity, and digital execution to
+							grow modern brands.
+						</p>
+						<ul class="fm-socials">
+							<li><a href="#" data-soon="true" aria-label="LinkedIn"><img src="/assets/linkedin.svg" alt="" width="24" height="24" /></a></li>
+							<li><a href="#" data-soon="true" aria-label="Instagram"><img src="/assets/instagram.svg" alt="" width="24" height="24" /></a></li>
+							<li><a href="#" data-soon="true" aria-label="TikTok"><img src="/assets/tiktok.svg" alt="" width="24" height="24" /></a></li>
+							<li><a href="#" data-soon="true" aria-label="YouTube"><img src="/assets/youtube.svg" alt="" width="24" height="24" /></a></li>
+						</ul>
+					</div>
 
-            <label class="filter-field">
-              <span class="field-label">Bursa</span>
-              <span class="select-wrap">
-                <select><option>Semua bursa</option><option>JFX</option><option>ICDX</option></select>
-                <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-            </label>
+					<div class="fm-footer__col">
+						<h3>Quick Links</h3>
+						<ul>
+							<li><a href="#" data-soon="true">About Us</a></li>
+							<li><a href="#services">Services</a></li>
+							<li><a href="#work">Our Work</a></li>
+							<li><a href="#" data-soon="true">Insights</a></li>
+							<li><a href="#contact">Contact</a></li>
+						</ul>
+					</div>
 
-            <label class="filter-field">
-              <span class="field-label">Kliring</span>
-              <span class="select-wrap">
-                <select><option>Semua</option><option>KBI</option><option>ICH</option></select>
-                <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-            </label>
+					<div class="fm-footer__col">
+						<h3>Contact Us</h3>
+						<ul class="fm-contact">
+							<li>
+								<img src="/assets/Email-icon.svg" alt="" width="24" height="24" />
+								<a href="mailto:cs@fursamedia.id">cs@fursamedia.id</a>
+							</li>
+							<li>
+								<img src="/assets/Phone-icon.svg" alt="" width="24" height="24" />
+								<a href="tel:+62212345678">+62 21 234 5678</a>
+							</li>
+							<li>
+								<img src="/assets/location-icon.svg" alt="" width="24" height="24" />
+								<span>Jakarta, Indonesia</span>
+							</li>
+						</ul>
+					</div>
 
-            <label class="filter-field">
-              <span class="field-label">Status Izin</span>
-              <span class="select-wrap">
-                <select><option>Semua</option><option>Berizin</option><option>Peringatan</option><option>Dicabut</option></select>
-                <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-            </label>
-          </div>
+					<div class="fm-footer__map">
+						<img src="/assets/map-jakarta.png" width="384" height="194" alt="Fursa Media Creative Agency location map in Jakarta" loading="lazy" />
+					</div>
+				</div>
 
-          <div class="filter-actions">
-            <fieldset class="filter-field fitur">
-              <legend>Fitur tambahan</legend>
-              <label class="check"><input type="checkbox" /><span></span>Memiliki SPA</label>
-              <label class="check"><input type="checkbox" /><span></span>Ada Peringatan</label>
-            </fieldset>
-            <div class="filter-buttons">
-              <button class="btn btn-ghost" type="button">Reset filter</button>
-              <button class="btn btn-primary" type="button">Terapkan filter</button>
-            </div>
-          </div>
+				<div class="fm-footer__bottom">
+					<p>© 2026 Fursa Media. All Rights Reserved.</p>
+					<ul>
+						<li><a href="#" data-soon="true">Privacy Policy</a></li>
+						<li><a href="#" data-soon="true">Terms of Service</a></li>
+						<li><a href="#" data-soon="true">Sitemap</a></li>
+					</ul>
+				</div>
+			</div>
+		</footer>
 
-          <div class="filter-note">
-            <p><strong>Baru mulai trading?</strong> Deposit minimum adalah dana awal untuk membuka akun. Bandingkan juga biaya dan risikonya, bukan hanya bonus.</p>
-            <a href="#articles">Pahami istilah trading <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
+		<div class="fm-toast" id="toast" role="status" aria-live="polite"></div>
 
-        <div class="list-head">
-          <div>
-            <h3>Semua broker</h3>
-            <p>Menampilkan 1–9 dari 68 broker ditemukan</p>
-          </div>
-          <div class="sort">
-            <span>Urutkan:</span>
-            <button class="sort-btn" type="button">A–Z (default) <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="sort-btn" type="button">Terakhir Diverifikasi</button>
-          </div>
-        </div>
+		<div class="fm-modal" id="video-modal" hidden>
+			<div class="fm-modal__backdrop" data-close="true"></div>
+			<div class="fm-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+				<button class="fm-modal__close" type="button" data-close="true" aria-label="Close">
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+					</svg>
+				</button>
+				<img class="fm-modal__poster" id="video-modal-poster" src="/assets/thumbnail1.jpg" alt="" />
+				<div class="fm-modal__body">
+					<h3 id="video-modal-title">Behind The Scenes</h3>
+					<p>Full video available on request. Get in touch and we will walk you through this case study.</p>
+					<a class="fm-btn fm-btn--primary fm-btn--sm" href="#contact" data-close="true">Get in Touch</a>
+				</div>
+			</div>
+		</div>
 
-        <div class="broker-grid">
-          <!-- 1 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/01-xtb-indonesia-berjangka.png" alt="Logo XTB Indonesia Berjangka" /></div>
-              <div class="broker-id">
-                <h4>XTB Indonesia Berjangka</h4>
-                <p>Multi-Aset. Est. 2004</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>8389202...</b></div>
-              <div><small>Bursa</small><b>FX / ICDX</b></div>
-              <div><small>Kliring</small><b>ICH</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-                <i class="ico"><img src="/assets/icons/icon-ant-design-bank-filled-navy.svg" alt="Desktop" /></i>
-                <i class="ico"><img src="/assets/icons/icon-fe-app-menu-red.svg" alt="Aplikasi" /></i>
-              </div>
-              <span class="spa">SPA / SPAB: 9912 / 8923</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+		<style is:global>
+			:root {
+				--fm-ink: #082068;
+				--fm-body: #16181d;
+				--fm-muted: #4b5563;
+				--fm-blue: #0848ff;
+				--fm-blue-deep: #0050f0;
+				--fm-orange: #f58220;
+				--fm-yellow: #f9c21c;
+				--fm-line: #e6eaf3;
+				--fm-container: 1440px;
+				--fm-radius: 24px;
+			}
 
-          <!-- 2 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/02-monex-investindo-futures.png" alt="Logo Monex Investindo Futures" /></div>
-              <div class="broker-id">
-                <h4>Monex Investindo Futures</h4>
-                <p>Futures. Est. 1999</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>8839183...</b></div>
-              <div><small>Bursa</small><b>FX / ICDX</b></div>
-              <div><small>Kliring</small><b>KBI</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
-              </div>
-              <span class="spa muted">SPA / SPAB: -</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+			}
 
-          <!-- 3 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/03-finex-bisnis-solusi-futures.png" alt="Logo Finex Bisnis Solusi Futures" /></div>
-              <div class="broker-id">
-                <h4>Finex Bisnis Solusi Futures</h4>
-                <p>Forex. Est. 2012</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>8239183...</b></div>
-              <div><small>Bursa</small><b>ICDX</b></div>
-              <div><small>Kliring</small><b>KBI</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
-                <i class="ico"><img src="/assets/icons/icon-fe-app-menu-red.svg" alt="Aplikasi" /></i>
-              </div>
-              <span class="spa">SPA / SPAB: 9452 / 5323</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+			html {
+				scroll-behavior: smooth;
+			}
 
-          <!-- 4 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/04-cyber-futures.png" alt="Logo Cyber Futures" /></div>
-              <div class="broker-id">
-                <h4>Cyber Futures</h4>
-                <p>Forex. Est. 2004</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>8834183...</b></div>
-              <div><small>Bursa</small><b>ICDX</b></div>
-              <div><small>Kliring</small><b>ICH</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-              </div>
-              <span class="spa">SPA / SPAB: 1212 / 5423</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+			body {
+				margin: 0;
+				font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+				color: var(--fm-body);
+				background: #fff;
+				-webkit-font-smoothing: antialiased;
+				text-rendering: optimizeLegibility;
+				overflow-x: hidden;
+			}
 
-          <!-- 5 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/05-dupoin-futures-indonesia.png" alt="Logo Dupoin Futures Indonesia" /></div>
-              <div class="broker-id">
-                <h4>Dupoin Futures Indonesia</h4>
-                <p>Forex. Est. 2019</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>3439183...</b></div>
-              <div><small>Bursa</small><b>FX / ICDX</b></div>
-              <div><small>Kliring</small><b>ICH</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
-              </div>
-              <span class="spa muted">SPA / SPAB: -</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+			img {
+				max-width: 100%;
+				height: auto;
+			}
 
-          <!-- 6 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/06-trijaya-pratama-futures.png" alt="Logo Trijaya Pratama Futures" /></div>
-              <div class="broker-id">
-                <h4>Trijaya Pratama Futures</h4>
-                <p>Futures. Est. 2001</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>8129183...</b></div>
-              <div><small>Bursa</small><b>FX</b></div>
-              <div><small>Kliring</small><b>KBI</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-              </div>
-              <span class="spa">SPA / SPAB: 9222 / 5323</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
 
-          <!-- 7 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/07-quickpro-berjangka-ind.png" alt="Logo Quickpro Berjangka Indonesia" /></div>
-              <div class="broker-id">
-                <h4>Quickpro Berjangka Ind...</h4>
-                <p>Futures. Est. 2005</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>3239183...</b></div>
-              <div><small>Bursa</small><b>FX / ICDX</b></div>
-              <div><small>Kliring</small><b>ICH</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-              </div>
-              <span class="spa">SPA / SPAB: 7712 / 7763</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+			button {
+				font: inherit;
+				color: inherit;
+			}
 
-          <!-- 8 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/08-maxco-futures.png" alt="Logo Maxco Futures" /></div>
-              <div class="broker-id">
-                <h4>Maxco Futures</h4>
-                <p>Futures. Est. 2010</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>1239183...</b></div>
-              <div><small>Bursa</small><b>FX</b></div>
-              <div><small>Kliring</small><b>KBI</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
-                <i class="ico"><img src="/assets/icons/icon-fe-app-menu-red.svg" alt="Aplikasi" /></i>
-              </div>
-              <span class="spa">SPA / SPAB: 7412 / 8643</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+			:where(a, button):focus-visible {
+				outline: 3px solid #f58220;
+				outline-offset: 3px;
+				border-radius: 6px;
+			}
 
-          <!-- 9 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/09-pluang-pg-berjangka.png" alt="Logo Pluang PG Berjangka" /></div>
-              <div class="broker-id">
-                <h4>Pluang (PG Berjangka)</h4>
-                <p>Futures. Est. 2014</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>4539183...</b></div>
-              <div><small>Bursa</small><b>FX / ICDX</b></div>
-              <div><small>Kliring</small><b>ICH</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
-                <i class="ico"><img src="/assets/icons/icon-fe-app-menu-red.svg" alt="Aplikasi" /></i>
-              </div>
-              <span class="spa muted">SPA / SPAB: -</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-        </div>
+			.fm-container {
+				width: min(var(--fm-container), calc(100% - 48px));
+				margin-inline: auto;
+			}
 
-        <div class="list-foot">
-          <div>
-            <p class="list-count">Menampilkan 1–20 dari 68 broker</p>
-            <p class="list-disclaimer">Trading memiliki risiko. Pastikan Anda memahami biaya dan ketentuan masing-masing broker.</p>
-          </div>
-          <nav class="pagination" aria-label="Halaman broker">
-            <a href="#" aria-label="Sebelumnya">‹</a>
-            <a href="#" class="current" aria-current="page">1</a>
-            <a href="#">2</a>
-            <a href="#">3</a>
-            <a href="#">4</a>
-            <a href="#" aria-label="Berikutnya">›</a>
-          </nav>
-        </div>
-      </div>
-    </section>
+			.fm-skip {
+				position: absolute;
+				left: -9999px;
+				top: 0;
+				z-index: 100;
+				background: #fff;
+				color: var(--fm-ink);
+				padding: 12px 18px;
+				border-radius: 0 0 10px 0;
+				font-weight: 700;
+			}
 
-    <!-- ============ ARTIKEL TERBARU ============ -->
-    <section class="section articles" id="articles" aria-labelledby="articlesTitle">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title" id="articlesTitle">Artikel Terbaru</h2>
-          <a class="link-arrow" href="#articles">Lihat semua <span aria-hidden="true">→</span></a>
-        </div>
+			.fm-skip:focus {
+				left: 0;
+			}
 
-        <div class="article-grid">
-          <article class="article-card">
-            <a class="article-thumb" href="#articles"><img src="/assets/images/artikel-cek-legalitas-broker.jpeg" alt="Ilustrasi cek legalitas broker" /></a>
-            <h3><a href="#articles">Cara Mengecek Legalitas Broker Forex di Bappebti: Panduan Langkah demi Langkah</a></h3>
-            <p>Pelajari langkah mengecek izin broker di Bappebti dan mencocokkan identitasnya sebelum membuka akun.</p>
-          </article>
+			/* ---------------- Header ---------------- */
+			.fm-header {
+				position: absolute;
+				inset: 0 0 auto;
+				z-index: 40;
+				padding-top: clamp(24px, 2.1vw, 40px);
+			}
 
-          <article class="article-card">
-            <a class="article-thumb" href="#articles"><img src="/assets/images/artikel-spa-vs-spab.jpeg" alt="Ilustrasi SPA versus SPAB" /></a>
-            <h3><a href="#articles">SPA vs SPAB: Apa Bedanya dan Mengapa Penting?</a></h3>
-            <p>Kenali perbedaan SPA dan SPAB serta hal yang perlu Anda pahami sebelum memilih layanan trading.</p>
-          </article>
+			.fm-header__inner {
+				display: flex;
+				align-items: center;
+			}
 
-          <article class="article-card">
-            <a class="article-thumb" href="#articles"><img src="/assets/images/artikel-rekening-terpisah.jpeg" alt="Ilustrasi rekening terpisah" /></a>
-            <h3><a href="#articles">Rekening Terpisah: Cara Memastikan Dana Anda Tidak Tercampur</a></h3>
-            <p>Pahami fungsi rekening terpisah dan cara memeriksa tujuan setoran agar dana Anda tidak tercampur dengan dana operasional broker.</p>
-          </article>
+			.fm-logo {
+				display: inline-flex;
+				flex: none;
+			}
 
-          <article class="article-card">
-            <a class="article-thumb" href="#articles"><img src="/assets/images/artikel-cek-legalitas-broker.jpeg" alt="Ilustrasi cek legalitas broker" /></a>
-            <h3><a href="#articles">Cara Mengecek Legalitas Broker Forex di Bappebti: Panduan Langkah demi Langkah</a></h3>
-            <p>Pelajari langkah mengecek izin broker di Bappebti dan mencocokkan identitasnya sebelum membuka akun.</p>
-          </article>
+			.fm-logo img {
+				width: clamp(168px, 11.72vw, 225px);
+				height: auto;
+			}
 
-          <article class="article-card">
-            <a class="article-thumb" href="#articles"><img src="/assets/images/artikel-spa-vs-spab.jpeg" alt="Ilustrasi SPA versus SPAB" /></a>
-            <h3><a href="#articles">SPA vs SPAB: Apa Bedanya dan Mengapa Penting?</a></h3>
-            <p>Kenali perbedaan SPA dan SPAB serta hal yang perlu Anda pahami sebelum memilih layanan trading.</p>
-          </article>
+			.fm-nav {
+				display: flex;
+				align-items: center;
+				gap: clamp(18px, 1.9vw, 36px);
+				margin-left: clamp(28px, 7.1vw, 136px);
+			}
 
-          <article class="article-card">
-            <a class="article-thumb" href="#articles"><img src="/assets/images/artikel-rekening-terpisah.jpeg" alt="Ilustrasi rekening terpisah" /></a>
-            <h3><a href="#articles">Rekening Terpisah: Cara Memastikan Dana Anda Tidak Tercampur</a></h3>
-            <p>Pahami fungsi rekening terpisah dan cara memeriksa tujuan setoran agar dana Anda tidak tercampur dengan dana operasional broker.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+			.fm-nav__link {
+				position: relative;
+				font-size: clamp(14px, 0.94vw, 18px);
+				font-weight: 500;
+				letter-spacing: -0.01em;
+				padding: 6px 0;
+				transition: color 0.18s ease;
+			}
 
-    <!-- ============ ALAT BANTU ============ -->
-    <section class="section tools" id="tools" aria-labelledby="toolsTitle">
-      <div class="container">
-        <h2 class="section-title" id="toolsTitle">Alat Bantu</h2>
-        <div class="tool-grid">
-          <a class="tool-card" href="#tools">
-            <div class="tool-head"><h3>Kurs Mata Uang</h3><img src="/assets/icons/icon-akar-icons-arrow-up-right-blue.svg" alt="" width="28" height="28" /></div>
-            <p>Konversi 160+ mata uang ke rupiah, diperbarui harian</p>
-          </a>
-          <a class="tool-card" href="#tools">
-            <div class="tool-head"><h3>Kalkulator Trading</h3><img src="/assets/icons/icon-akar-icons-arrow-up-right-blue.svg" alt="" width="28" height="28" /></div>
-            <p>Hitung ukuran posisi sebelum membuka transaksi</p>
-          </a>
-          <a class="tool-card" href="#tools">
-            <div class="tool-head"><h3>Kalender Ekonomi</h3><img src="/assets/icons/icon-akar-icons-arrow-up-right-blue.svg" alt="" width="28" height="28" /></div>
-            <p>Jadwal rilis data yang menggerakkan pasar</p>
-          </a>
-        </div>
-      </div>
-    </section>
+			.fm-nav__link:hover {
+				color: var(--fm-blue);
+			}
 
-    <!-- ============ NEWSLETTER ============ -->
-    <section class="section newsletter" id="newsletter" aria-labelledby="newsletterTitle">
-      <div class="container">
-        <div class="newsletter-panel">
-          <h2 id="newsletterTitle">Dapatkan Kabar Perubahan Izin dan Peringatan Broker</h2>
-          <p>Berlangganan untuk update status izin, peringatan broker, dan panduan edukasi. Bisa berhenti kapan saja.</p>
-          <form class="newsletter-form" action="#" method="post">
-            <label class="sr-only" for="newsletterEmail">Email</label>
-            <input id="newsletterEmail" type="email" placeholder="email@anda.com" required />
-            <button class="btn btn-primary" type="submit">Berlangganan</button>
-          </form>
-        </div>
-      </div>
-    </section>
-  
-</Landing>
+			.fm-nav__link.is-active {
+				color: var(--fm-orange);
+				font-weight: 600;
+			}
+
+			.fm-nav__link.is-active::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: -4px;
+				height: 3px;
+				border-radius: 2px;
+				background: var(--fm-orange);
+			}
+
+			.fm-burger {
+				display: none;
+				margin-left: auto;
+				width: 46px;
+				height: 46px;
+				border: 0;
+				border-radius: 12px;
+				background: #fff;
+				box-shadow: 0 8px 24px rgba(14, 24, 64, 0.12);
+				cursor: pointer;
+				align-items: center;
+				justify-content: center;
+				flex-direction: column;
+				gap: 4px;
+			}
+
+			.fm-burger span {
+				display: block;
+				width: 20px;
+				height: 2px;
+				border-radius: 2px;
+				background: var(--fm-ink);
+				transition: transform 0.2s ease, opacity 0.2s ease;
+			}
+
+			.fm-burger[aria-expanded="true"] span:nth-child(1) {
+				transform: translateY(6px) rotate(45deg);
+			}
+			.fm-burger[aria-expanded="true"] span:nth-child(2) {
+				opacity: 0;
+			}
+			.fm-burger[aria-expanded="true"] span:nth-child(3) {
+				transform: translateY(-6px) rotate(-45deg);
+			}
+
+			.fm-mobile {
+				margin: 12px 24px 0;
+				background: #fff;
+				border-radius: 18px;
+				box-shadow: 0 24px 60px rgba(14, 24, 64, 0.16);
+				padding: 10px 22px;
+			}
+
+			.fm-mobile__nav {
+				display: flex;
+				flex-direction: column;
+			}
+
+			.fm-mobile__nav a {
+				padding: 14px 0;
+				font-weight: 600;
+				border-bottom: 1px solid var(--fm-line);
+			}
+
+			.fm-mobile__nav a:last-child {
+				border-bottom: 0;
+			}
+
+			.fm-mobile__nav a.is-active {
+				color: var(--fm-orange);
+			}
+
+			/* ---------------- Hero ---------------- */
+			.fm-hero {
+				position: relative;
+				overflow: hidden;
+				padding: clamp(122px, 9.9vw, 190px) 0 clamp(40px, 4.7vw, 90px);
+				background:
+					radial-gradient(900px 620px at 3% -8%, #fff1e3 0%, rgba(255, 255, 255, 0) 62%),
+					radial-gradient(900px 700px at 96% 20%, #fff7ee 0%, rgba(255, 255, 255, 0) 60%);
+			}
+
+			.fm-hero__inner {
+				position: relative;
+				z-index: 3;
+			}
+
+			.fm-hero__copy {
+				max-width: 860px;
+			}
+
+			.fm-eyebrow {
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				margin: 0;
+				font-size: clamp(12px, 0.94vw, 18px);
+				font-weight: 600;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				color: #10182b;
+			}
+
+			.fm-eyebrow__line {
+				flex: none;
+				width: clamp(42px, 4.2vw, 80px);
+				height: 4px;
+				border-radius: 3px;
+				background: var(--fm-orange);
+			}
+
+			.fm-h1 {
+				margin: clamp(18px, 1.7vw, 32px) 0 0;
+				font-size: clamp(42px, 4.375vw, 84px);
+				line-height: 1.06;
+				font-weight: 800;
+				letter-spacing: -0.035em;
+				color: var(--fm-ink);
+			}
+
+			.fm-h1__grad {
+				background: linear-gradient(92deg, #f9c21c 0%, #f7941d 55%, #f58220 100%);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+
+			.fm-lead {
+				margin: clamp(22px, 1.9vw, 36px) 0 0;
+				max-width: 760px;
+				font-size: clamp(17px, 1.354vw, 26px);
+				line-height: 1.34;
+				color: #1c1f27;
+			}
+
+			.fm-btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 10px;
+				border: 0;
+				border-radius: 999px;
+				font-weight: 700;
+				letter-spacing: -0.01em;
+				cursor: pointer;
+				transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+				white-space: nowrap;
+			}
+
+			.fm-btn svg {
+				transition: transform 0.16s ease;
+			}
+
+			.fm-btn:hover svg {
+				transform: translate(2px, -2px);
+			}
+
+			.fm-btn:active {
+				transform: translateY(1px) scale(0.99);
+			}
+
+			.fm-hero .fm-btn {
+				margin-top: clamp(32px, 3.2vw, 62px);
+			}
+
+			.fm-btn--primary {
+				background: var(--fm-blue);
+				color: #fff;
+				font-size: clamp(17px, 1.4vw, 27px);
+				padding: clamp(16px, 1.35vw, 26px) clamp(28px, 2.4vw, 46px);
+				box-shadow: 0 18px 40px rgba(8, 72, 255, 0.24);
+			}
+
+			.fm-btn--primary:hover {
+				background: #003de0;
+				box-shadow: 0 22px 48px rgba(8, 72, 255, 0.3);
+			}
+
+			.fm-btn--light {
+				background: #fff;
+				color: var(--fm-blue);
+				font-size: clamp(17px, 1.25vw, 24px);
+				padding: clamp(13px, 1.05vw, 20px) clamp(24px, 1.9vw, 36px);
+				box-shadow: 0 16px 34px rgba(1, 20, 70, 0.2);
+			}
+
+			.fm-btn--light:hover {
+				background: #f3f7ff;
+			}
+
+			.fm-btn--sm {
+				font-size: 16px;
+				padding: 12px 24px;
+				box-shadow: none;
+			}
+
+			.fm-hero__art {
+				position: absolute;
+				z-index: 1;
+				top: -6.8vw;
+				right: -10vw;
+				width: 73.6vw;
+				pointer-events: none;
+			}
+
+			.fm-hero__img {
+				display: block;
+				width: 100%;
+				height: auto;
+			}
+
+			.fm-float {
+				position: absolute;
+				width: 9.1%;
+				height: auto;
+			}
+
+			.fm-float--1 {
+				left: 37%;
+				top: 27.5%;
+			}
+			.fm-float--2 {
+				left: 56.5%;
+				top: 28.5%;
+			}
+			.fm-float--3 {
+				left: 75%;
+				top: 27.5%;
+			}
+			.fm-float--4 {
+				left: 48%;
+				top: 62%;
+			}
+
+			/* ---------------- Clients + stats ---------------- */
+			.fm-clients {
+				position: relative;
+				padding: clamp(10px, 1.2vw, 24px) 0 clamp(24px, 2.6vw, 50px);
+				background:
+					radial-gradient(760px 520px at -6% 55%, #e8efff 0%, rgba(255, 255, 255, 0) 62%),
+					radial-gradient(760px 520px at 106% 40%, #fff1e2 0%, rgba(255, 255, 255, 0) 62%);
+			}
+
+			.fm-clients__row {
+				display: flex;
+				align-items: center;
+				gap: clamp(18px, 2vw, 38px);
+			}
+
+			.fm-h2 {
+				margin: 0;
+				font-size: clamp(26px, 1.98vw, 38px);
+				line-height: 1.12;
+				font-weight: 800;
+				letter-spacing: -0.03em;
+				color: #0b0e16;
+				white-space: nowrap;
+			}
+
+			.fm-h2--rule {
+				position: relative;
+				padding-bottom: clamp(10px, 0.9vw, 17px);
+			}
+
+			.fm-h2--rule::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				bottom: 0;
+				width: clamp(32px, 2.9vw, 56px);
+				height: 4px;
+				border-radius: 3px;
+				background: var(--fm-orange);
+			}
+
+			.fm-clients__divider {
+				width: 1px;
+				height: clamp(40px, 3.4vw, 64px);
+				background: #dfe4ef;
+			}
+
+			.fm-clients__logos {
+				display: flex;
+				align-items: center;
+				gap: clamp(24px, 4vw, 76px);
+				margin: 0 0 0 clamp(6px, 1vw, 20px);
+				padding: 0;
+				list-style: none;
+				min-width: 0;
+			}
+
+			.fm-client {
+				display: flex;
+				align-items: center;
+				opacity: 0.5;
+				filter: grayscale(1);
+				flex: none;
+			}
+
+			.fm-client img {
+				height: clamp(28px, 2.5vw, 48px);
+				width: auto;
+			}
+
+			.fm-client--pro {
+				flex-direction: column;
+				line-height: 1;
+				color: #6f7686;
+			}
+
+			.fm-client__pro {
+				font-size: clamp(24px, 2.2vw, 42px);
+				font-weight: 700;
+				letter-spacing: -0.02em;
+			}
+
+			.fm-client__pro-sub {
+				font-size: clamp(8px, 0.62vw, 12px);
+				letter-spacing: 0.18em;
+				text-transform: uppercase;
+				margin-top: 4px;
+			}
+
+			.fm-client--m span {
+				font-size: clamp(30px, 2.7vw, 52px);
+				font-weight: 700;
+				color: #9aa1ae;
+			}
+
+			.fm-stats {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				margin: clamp(22px, 2.2vw, 42px) 0 0;
+				padding: clamp(18px, 1.6vw, 30px) clamp(20px, 2.2vw, 42px);
+				list-style: none;
+				background: #fff;
+				border-radius: clamp(24px, 2.1vw, 40px);
+				box-shadow: 0 26px 70px rgba(15, 28, 70, 0.1);
+			}
+
+			.fm-stat {
+				display: flex;
+				align-items: center;
+				gap: clamp(10px, 1vw, 20px);
+				padding: 0 clamp(10px, 1.4vw, 28px);
+				border-left: 1px solid #e9edf5;
+			}
+
+			.fm-stat:first-child {
+				border-left: 0;
+				padding-left: 0;
+			}
+
+			.fm-stat__icon {
+				flex: none;
+				width: clamp(40px, 2.95vw, 56px);
+				height: auto;
+			}
+
+			.fm-stat__value {
+				display: block;
+				font-size: clamp(26px, 2.3vw, 44px);
+				font-weight: 800;
+				letter-spacing: -0.03em;
+				line-height: 1.05;
+				color: #0b0e16;
+			}
+
+			.fm-stat__label {
+				display: block;
+				margin-top: 4px;
+				font-size: clamp(13px, 0.99vw, 19px);
+				line-height: 1.25;
+				color: #3f4756;
+				white-space: pre-line;
+			}
+
+			/* ---------------- Work ---------------- */
+			.fm-work {
+				padding: clamp(46px, 4.4vw, 84px) 0 clamp(40px, 4vw, 76px);
+				background:
+					radial-gradient(760px 620px at -8% 40%, #e6eeff 0%, rgba(255, 255, 255, 0) 60%),
+					radial-gradient(760px 620px at 108% 60%, #fff0e0 0%, rgba(255, 255, 255, 0) 60%);
+			}
+
+			.fm-work__head {
+				display: flex;
+				align-items: flex-end;
+				justify-content: space-between;
+				gap: 24px;
+				margin-bottom: clamp(24px, 2.4vw, 46px);
+			}
+
+			.fm-work__meta {
+				display: flex;
+				align-items: center;
+				gap: clamp(16px, 1.6vw, 30px);
+				font-size: clamp(15px, 1.25vw, 24px);
+				font-weight: 600;
+				color: #12151c;
+			}
+
+			.fm-arrows {
+				display: flex;
+				gap: 12px;
+			}
+
+			.fm-arrow {
+				width: clamp(38px, 2.8vw, 54px);
+				height: clamp(38px, 2.8vw, 54px);
+				border-radius: 50%;
+				border: 1px solid #cfd6e4;
+				background: #fff;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+			}
+
+			.fm-arrow:hover:not(:disabled) {
+				background: #f2f6ff;
+				border-color: #a9b7d6;
+			}
+
+			.fm-arrow:disabled {
+				opacity: 0.35;
+				cursor: default;
+			}
+
+			.fm-work__track {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: clamp(18px, 2vw, 38px);
+				scroll-snap-type: x mandatory;
+			}
+
+			.fm-video {
+				position: relative;
+				aspect-ratio: 440 / 257;
+				border-radius: clamp(10px, 0.9vw, 18px);
+				overflow: hidden;
+				background: #0b0f18;
+				scroll-snap-align: start;
+			}
+
+			.fm-video__img {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: transform 0.5s ease;
+			}
+
+			.fm-video:hover .fm-video__img {
+				transform: scale(1.04);
+			}
+
+			.fm-video::after {
+				content: "";
+				position: absolute;
+				inset: 55% 0 0;
+				background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 100%);
+				pointer-events: none;
+			}
+
+			.fm-video__play {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				z-index: 2;
+				width: clamp(42px, 3vw, 58px);
+				height: clamp(42px, 3vw, 58px);
+				border-radius: 50%;
+				border: 0;
+				background: #fff;
+				color: #0b0f18;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+				transition: transform 0.16s ease, background 0.16s ease;
+			}
+
+			.fm-video__play svg {
+				margin-left: 3px;
+			}
+
+			.fm-video__play:hover {
+				transform: translate(-50%, -50%) scale(1.08);
+				background: #f3f7ff;
+			}
+
+			.fm-video__bar {
+				position: absolute;
+				left: clamp(14px, 1.1vw, 21px);
+				right: clamp(14px, 1.1vw, 21px);
+				bottom: clamp(12px, 0.95vw, 18px);
+				z-index: 2;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+				color: #fff;
+			}
+
+			.fm-video__title {
+				font-size: clamp(15px, 1.15vw, 22px);
+				font-weight: 700;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.fm-video__time {
+				font-size: clamp(12px, 0.84vw, 16px);
+				opacity: 0.9;
+				flex: none;
+			}
+
+			/* ---------------- Services ---------------- */
+			.fm-services {
+				padding: clamp(46px, 4.6vw, 88px) 0 clamp(60px, 5.6vw, 108px);
+				background:
+					radial-gradient(820px 700px at -6% 8%, #e7efff 0%, rgba(255, 255, 255, 0) 58%),
+					radial-gradient(820px 700px at 108% 12%, #fff1e2 0%, rgba(255, 255, 255, 0) 58%);
+			}
+
+			.fm-services .fm-h2 {
+				margin-bottom: clamp(26px, 2.4vw, 46px);
+			}
+
+			.fm-services__grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: clamp(20px, 2.6vw, 50px);
+			}
+
+			.fm-service {
+				position: relative;
+				display: flex;
+				flex-direction: column;
+				aspect-ratio: 439 / 377;
+				border-radius: clamp(24px, 2.1vw, 40px);
+				padding: clamp(24px, 2.3vw, 44px);
+				background-image: var(--card);
+				background-size: cover;
+				background-position: center;
+				color: #fff;
+				overflow: hidden;
+				isolation: isolate;
+			}
+
+			.fm-service__num {
+				position: absolute;
+				top: clamp(14px, 1.4vw, 26px);
+				right: clamp(20px, 2vw, 38px);
+				font-size: clamp(52px, 4.3vw, 82px);
+				font-weight: 800;
+				line-height: 1;
+				letter-spacing: -0.04em;
+				color: rgba(255, 255, 255, 0.17);
+			}
+
+			.fm-service__icon {
+				width: clamp(52px, 3.75vw, 72px);
+				height: auto;
+			}
+
+			.fm-service__title {
+				margin: auto 0 0;
+				padding-top: clamp(18px, 1.7vw, 32px);
+				font-size: clamp(18px, 1.25vw, 24px);
+				line-height: 1.24;
+				font-weight: 700;
+				letter-spacing: -0.01em;
+				max-width: 300px;
+			}
+
+			.fm-service__text {
+				margin: clamp(8px, 0.7vw, 14px) 0 0;
+				font-size: clamp(14px, 0.99vw, 19px);
+				line-height: 1.36;
+				font-weight: 400;
+				color: rgba(255, 255, 255, 0.95);
+				max-width: 300px;
+			}
+
+			/* ---------------- CTA ---------------- */
+			.fm-cta {
+				padding: clamp(40px, 4vw, 76px) 0 0;
+				background: linear-gradient(180deg, #fff 0%, #fff4e8 70%, #fff6ed 100%);
+			}
+
+			.fm-cta__blob {
+				position: relative;
+				width: min(1520px, 100%);
+				margin: 0 auto;
+				aspect-ratio: 1520 / 882;
+			}
+
+			.fm-cta__bg {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				object-fit: contain;
+			}
+
+			.fm-cta__person {
+				position: absolute;
+				left: 21%;
+				bottom: 0;
+				width: 29%;
+				height: auto;
+				filter: drop-shadow(0 30px 40px rgba(2, 20, 70, 0.18));
+			}
+
+			.fm-cta__copy {
+				position: absolute;
+				left: 45%;
+				top: 50%;
+				transform: translateY(-50%);
+				width: 50%;
+				max-width: 720px;
+				color: #fff;
+			}
+
+			.fm-cta__title {
+				margin: 0;
+				font-size: clamp(34px, 3.4vw, 65px);
+				line-height: 1.08;
+				font-weight: 800;
+				letter-spacing: -0.03em;
+			}
+
+			.fm-perform {
+				display: inline-block;
+				margin-left: 0.08em;
+				padding: 0.02em 0.28em 0.06em;
+				border-radius: 0.28em;
+				border: 3px solid transparent;
+				background:
+					linear-gradient(rgba(0, 80, 240, 0.12), rgba(0, 80, 240, 0.12)) padding-box,
+					linear-gradient(90deg, #ffffff 0%, #ffb347 45%, #f58220 60%, #ffffff 100%) border-box;
+			}
+
+			.fm-cta__text {
+				margin: clamp(14px, 1.2vw, 24px) 0 0;
+				max-width: 560px;
+				font-size: clamp(16px, 1.25vw, 24px);
+				line-height: 1.42;
+				color: rgba(255, 255, 255, 0.96);
+			}
+
+			.fm-cta .fm-btn {
+				margin-top: clamp(20px, 1.8vw, 34px);
+			}
+
+			/* ---------------- Footer ---------------- */
+			.fm-footer {
+				background: #fff;
+				padding-top: clamp(40px, 4vw, 76px);
+			}
+
+			.fm-footer__grid {
+				display: grid;
+				grid-template-columns: 1.5fr 0.72fr 1fr 1.3fr;
+				gap: clamp(24px, 3vw, 56px);
+			}
+
+			.fm-footer__brand p {
+				margin: 14px 0 0;
+				max-width: 380px;
+				font-size: clamp(16px, 1.04vw, 20px);
+				line-height: 1.42;
+				color: #2a2f3a;
+			}
+
+			.fm-footer__logo {
+				width: clamp(210px, 14.2vw, 272px);
+				height: auto;
+			}
+
+			.fm-socials {
+				display: flex;
+				gap: clamp(10px, 0.8vw, 15px);
+				margin: clamp(18px, 1.6vw, 30px) 0 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			.fm-socials a {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: clamp(40px, 2.6vw, 50px);
+				height: clamp(40px, 2.6vw, 50px);
+				border-radius: 50%;
+				background: #eef1f8;
+				transition: background 0.16s ease, transform 0.16s ease;
+			}
+
+			.fm-socials a:hover {
+				background: #e2e8f7;
+				transform: translateY(-2px);
+			}
+
+			.fm-socials img {
+				width: clamp(20px, 1.35vw, 26px);
+				height: auto;
+			}
+
+			.fm-footer__col h3 {
+				margin: 0 0 clamp(12px, 1vw, 20px);
+				font-size: clamp(18px, 1.25vw, 24px);
+				font-weight: 700;
+				color: #10131a;
+			}
+
+			.fm-footer__col ul {
+				margin: 0;
+				padding: 0;
+				list-style: none;
+				display: grid;
+				gap: clamp(10px, 0.85vw, 16px);
+				font-size: clamp(15px, 1.04vw, 20px);
+				color: #23262e;
+			}
+
+			.fm-footer__col a:hover {
+				color: var(--fm-blue);
+			}
+
+			.fm-contact li {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+			}
+
+			.fm-contact img {
+				width: clamp(20px, 1.3vw, 25px);
+				height: auto;
+			}
+
+			.fm-footer__map img {
+				display: block;
+				width: 100%;
+				max-width: 384px;
+				height: auto;
+				border-radius: 10px;
+			}
+
+			.fm-footer__bottom {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 20px;
+				margin-top: clamp(40px, 4vw, 76px);
+				padding: clamp(18px, 1.6vw, 30px) 0 clamp(28px, 2.4vw, 46px);
+				border-top: 1px solid #c7d2fe;
+				font-size: clamp(14px, 0.99vw, 19px);
+				color: #1d2027;
+			}
+
+			.fm-footer__bottom p {
+				margin: 0;
+			}
+
+			.fm-footer__bottom ul {
+				display: flex;
+				align-items: center;
+				gap: clamp(14px, 1.6vw, 30px);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			.fm-footer__bottom li + li {
+				position: relative;
+				padding-left: clamp(14px, 1.6vw, 30px);
+			}
+
+			.fm-footer__bottom li + li::before {
+				content: "";
+				position: absolute;
+				left: 0;
+				top: 50%;
+				transform: translateY(-50%);
+				width: 1px;
+				height: 18px;
+				background: #9aa6c4;
+			}
+
+			/* ---------------- Toast + modal ---------------- */
+			.fm-toast {
+				position: fixed;
+				left: 50%;
+				bottom: 28px;
+				transform: translate(-50%, 20px);
+				z-index: 90;
+				background: #0d1730;
+				color: #fff;
+				font-size: 15px;
+				font-weight: 500;
+				padding: 13px 22px;
+				border-radius: 999px;
+				box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+				opacity: 0;
+				pointer-events: none;
+				transition: opacity 0.2s ease, transform 0.2s ease;
+			}
+
+			.fm-toast.is-visible {
+				opacity: 1;
+				transform: translate(-50%, 0);
+			}
+
+			.fm-modal[hidden] {
+				display: none;
+			}
+
+			.fm-modal {
+				position: fixed;
+				inset: 0;
+				z-index: 95;
+				display: grid;
+				place-items: center;
+				padding: 24px;
+			}
+
+			.fm-modal__backdrop {
+				position: absolute;
+				inset: 0;
+				background: rgba(4, 10, 26, 0.62);
+				backdrop-filter: blur(4px);
+			}
+
+			.fm-modal__dialog {
+				position: relative;
+				width: min(720px, 100%);
+				background: #fff;
+				border-radius: 22px;
+				overflow: hidden;
+				box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+			}
+
+			.fm-modal__poster {
+				display: block;
+				width: 100%;
+				aspect-ratio: 440 / 257;
+				object-fit: cover;
+			}
+
+			.fm-modal__body {
+				padding: 22px 26px 26px;
+			}
+
+			.fm-modal__body h3 {
+				margin: 0;
+				font-size: 24px;
+				color: var(--fm-ink);
+			}
+
+			.fm-modal__body p {
+				margin: 10px 0 18px;
+				color: #4b5563;
+				line-height: 1.5;
+			}
+
+			.fm-modal__close {
+				position: absolute;
+				top: 14px;
+				right: 14px;
+				width: 40px;
+				height: 40px;
+				border-radius: 50%;
+				border: 0;
+				background: rgba(0, 0, 0, 0.55);
+				color: #fff;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				z-index: 2;
+			}
+
+			/* ---------------- Responsive ---------------- */
+			@media (min-width: 1920px) {
+				.fm-hero__art {
+					width: 1413px;
+					top: -130px;
+					right: calc(50vw - 1153px);
+				}
+			}
+
+			@media (max-width: 1280px) {
+				.fm-nav {
+					gap: 22px;
+					margin-left: 40px;
+				}
+
+				.fm-services__grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+
+				.fm-footer__grid {
+					grid-template-columns: 1.4fr 0.8fr 1fr;
+				}
+
+				.fm-footer__map {
+					grid-column: 1 / -1;
+				}
+
+				.fm-footer__map img {
+					max-width: 420px;
+				}
+			}
+
+			@media (max-width: 1024px) {
+				.fm-stats {
+					grid-template-columns: repeat(2, 1fr);
+					gap: 22px 0;
+				}
+
+				.fm-stat:nth-child(3) {
+					border-left: 0;
+					padding-left: 0;
+				}
+
+				.fm-service {
+					aspect-ratio: auto;
+					min-height: 330px;
+				}
+
+				.fm-cta__blob {
+					aspect-ratio: auto;
+					padding: 56px 48px;
+					background: url("/assets/bg1.png") center / 100% 100% no-repeat;
+				}
+
+				.fm-cta__bg {
+					display: none;
+				}
+
+				.fm-cta__person {
+					display: none;
+				}
+
+				.fm-cta__copy {
+					position: relative;
+					left: 0;
+					top: 0;
+					transform: none;
+					width: 100%;
+					max-width: 620px;
+				}
+			}
+
+			@media (max-width: 900px) {
+				.fm-nav {
+					display: none;
+				}
+
+				.fm-burger {
+					display: inline-flex;
+				}
+
+				.fm-hero {
+					padding-top: clamp(120px, 15vw, 160px);
+					padding-bottom: 24px;
+				}
+
+				.fm-hero__copy {
+					max-width: 100%;
+				}
+
+				.fm-hero__art {
+					position: relative;
+					top: auto;
+					right: auto;
+					width: 126%;
+					margin: 28px 0 0 -13%;
+				}
+
+				.fm-float {
+					display: none;
+				}
+
+				.fm-clients__row {
+					flex-wrap: wrap;
+					gap: 18px;
+				}
+
+				.fm-clients__divider {
+					display: none;
+				}
+
+				.fm-clients__logos {
+					margin: 0;
+					gap: 28px;
+					flex-wrap: wrap;
+				}
+
+				.fm-work__head {
+					align-items: flex-start;
+					flex-direction: column;
+				}
+
+				.fm-work__track {
+					display: flex;
+					overflow-x: auto;
+					scroll-snap-type: x mandatory;
+					padding-bottom: 8px;
+					scrollbar-width: none;
+				}
+
+				.fm-work__track::-webkit-scrollbar {
+					display: none;
+				}
+
+				.fm-video {
+					flex: 0 0 82%;
+					aspect-ratio: 440 / 257;
+					border-radius: 16px;
+				}
+
+				.fm-services__grid {
+					grid-template-columns: 1fr;
+				}
+
+				.fm-service {
+					min-height: 300px;
+					aspect-ratio: 439 / 340;
+				}
+
+				.fm-footer__grid {
+					grid-template-columns: 1fr 1fr;
+				}
+
+				.fm-footer__brand {
+					grid-column: 1 / -1;
+				}
+
+				.fm-footer__bottom {
+					flex-direction: column;
+					align-items: flex-start;
+				}
+			}
+
+			@media (max-width: 640px) {
+				.fm-container {
+					width: calc(100% - 40px);
+				}
+
+				.fm-h1 {
+					font-size: clamp(38px, 11.5vw, 54px);
+				}
+
+				.fm-eyebrow {
+					font-size: 11px;
+					gap: 10px;
+					letter-spacing: 0.03em;
+				}
+
+				.fm-eyebrow__line {
+					width: 34px;
+					height: 3px;
+				}
+
+				.fm-stats {
+					grid-template-columns: 1fr;
+					gap: 18px;
+					border-radius: 26px;
+					padding: 22px;
+				}
+
+				.fm-stat {
+					border-left: 0;
+					padding: 0;
+					border-top: 1px solid #edf0f7;
+					padding-top: 16px;
+				}
+
+				.fm-stat:first-child {
+					border-top: 0;
+					padding-top: 0;
+				}
+
+				.fm-cta__blob {
+					padding: 38px 24px 42px;
+					border-radius: 28px;
+				}
+
+				.fm-perform {
+					border-width: 2px;
+				}
+
+				.fm-footer__grid {
+					grid-template-columns: 1fr;
+				}
+
+				.fm-footer__brand,
+				.fm-footer__map {
+					grid-column: auto;
+				}
+
+				.fm-video {
+					flex-basis: 88%;
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				html {
+					scroll-behavior: auto;
+				}
+
+				*,
+				*::before,
+				*::after {
+					transition-duration: 0.001ms !important;
+					animation-duration: 0.001ms !important;
+				}
+			}
+		</style>
+
+		<script is:inline>
+			(() => {
+				const $ = (sel, root = document) => root.querySelector(sel);
+				const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+				/* Mobile menu */
+				const burger = $(".fm-burger");
+				const menu = $("#mobile-menu");
+				const setMenu = (open) => {
+					if (!burger || !menu) return;
+					burger.setAttribute("aria-expanded", String(open));
+					burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+					menu.hidden = !open;
+				};
+				burger?.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
+				$$("#mobile-menu a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+				document.addEventListener("keydown", (e) => {
+					if (e.key === "Escape") setMenu(false);
+				});
+
+				/* Toast for pages that are not built yet */
+				const toast = $("#toast");
+				let toastTimer;
+				const showToast = (msg) => {
+					if (!toast) return;
+					toast.textContent = msg;
+					toast.classList.add("is-visible");
+					clearTimeout(toastTimer);
+					toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2600);
+				};
+				$$("[data-soon]").forEach((el) => {
+					el.addEventListener("click", (e) => {
+						e.preventDefault();
+						showToast("This page is coming soon.");
+						setMenu(false);
+					});
+				});
+
+				/* Work carousel */
+				const track = $("[data-track]");
+				const prev = $('[data-carousel="prev"]');
+				const next = $('[data-carousel="next"]');
+				const step = () => {
+					const card = track?.querySelector(".fm-video");
+					return card ? card.getBoundingClientRect().width + 24 : 320;
+				};
+				const syncArrows = () => {
+					if (!track || !prev || !next) return;
+					const max = track.scrollWidth - track.clientWidth - 1;
+					prev.disabled = track.scrollLeft <= 1;
+					next.disabled = track.scrollLeft >= max;
+				};
+				prev?.addEventListener("click", () => track?.scrollBy({ left: -step(), behavior: "smooth" }));
+				next?.addEventListener("click", () => track?.scrollBy({ left: step(), behavior: "smooth" }));
+				track?.addEventListener("scroll", syncArrows, { passive: true });
+				window.addEventListener("resize", syncArrows);
+				syncArrows();
+
+				/* Video modal */
+				const videoData = [
+					{ title: "Behind The Scenes", img: "/assets/thumbnail1.jpg" },
+					{ title: "Viral TikTok & Reels Highlights", img: "/assets/thumbnail2.jpg" },
+					{ title: "Product Launch Campaign", img: "/assets/thumbnail3.jpg" },
+				];
+				const modal = $("#video-modal");
+				const modalTitle = $("#video-modal-title");
+				const modalPoster = $("#video-modal-poster");
+				let lastFocus = null;
+				const openModal = (i) => {
+					const item = videoData[i];
+					if (!modal || !item) return;
+					lastFocus = document.activeElement;
+					modalTitle.textContent = item.title;
+					modalPoster.src = item.img;
+					modalPoster.alt = item.title;
+					modal.hidden = false;
+					document.body.style.overflow = "hidden";
+					$(".fm-modal__close", modal)?.focus();
+				};
+				const closeModal = () => {
+					if (!modal || modal.hidden) return;
+					modal.hidden = true;
+					document.body.style.overflow = "";
+					if (lastFocus instanceof HTMLElement) lastFocus.focus();
+				};
+				$$("[data-video]").forEach((btn) => {
+					btn.addEventListener("click", () => openModal(Number(btn.getAttribute("data-video"))));
+				});
+				$$("[data-close]", modal || document).forEach((el) => {
+					if (modal && modal.contains(el)) el.addEventListener("click", closeModal);
+				});
+				document.addEventListener("keydown", (e) => {
+					if (e.key === "Escape") closeModal();
+				});
+			})();
+		</script>
+	</body>
+</html>
