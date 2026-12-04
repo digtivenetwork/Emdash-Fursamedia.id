@@ -132,11 +132,7 @@ const nav = [
 		<main id="main">
 			<section class="fm-hero">
 				<div class="fm-hero__art" aria-hidden="true">
-					<img class="fm-hero__img" src="/assets/img-hero.png" alt="" width="1346" height="1196" />
-					<img class="fm-float fm-float--1" src="/assets/float1.svg" alt="" width="164" height="65" />
-					<img class="fm-float fm-float--2" src="/assets/float2.svg" alt="" width="166" height="65" />
-					<img class="fm-float fm-float--3" src="/assets/float3.svg" alt="" width="183" height="65" />
-					<img class="fm-float fm-float--4" src="/assets/float4.svg" alt="" width="173" height="65" />
+					<img class="fm-hero__img" src="/assets/hero-art.webp" alt="" width="920" height="970" />
 				</div>
 
 				<div class="fm-container fm-hero__inner">
@@ -476,16 +472,7 @@ const nav = [
 				transition: color 0.18s ease;
 			}
 
-			.fm-nav__link:hover {
-				color: var(--fm-blue);
-			}
-
-			.fm-nav__link.is-active {
-				color: var(--fm-orange);
-				font-weight: 600;
-			}
-
-			.fm-nav__link.is-active::after {
+			.fm-nav__link::after {
 				content: "";
 				position: absolute;
 				left: 0;
@@ -494,6 +481,26 @@ const nav = [
 				height: 3px;
 				border-radius: 2px;
 				background: var(--fm-orange);
+				transform: scaleX(0);
+				transform-origin: left center;
+				transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+			}
+
+			.fm-nav__link:hover {
+				color: var(--fm-orange);
+			}
+
+			.fm-nav__link:hover::after {
+				transform: scaleX(1);
+			}
+
+			.fm-nav__link.is-active {
+				color: var(--fm-orange);
+				font-weight: 600;
+			}
+
+			.fm-nav__link.is-active::after {
+				transform: scaleX(1);
 			}
 
 			.fm-burger {
@@ -562,10 +569,9 @@ const nav = [
 			.fm-hero {
 				position: relative;
 				overflow: hidden;
+				min-height: 50.5vw;
 				padding: clamp(150px, 14.6vw, 280px) 0 clamp(64px, 9.5vw, 183px);
-				background:
-					radial-gradient(900px 620px at 3% -8%, #fff1e3 0%, rgba(255, 255, 255, 0) 62%),
-					radial-gradient(900px 700px at 96% 20%, #fff7ee 0%, rgba(255, 255, 255, 0) 60%);
+				background: radial-gradient(900px 620px at 3% -8%, #fff1e3 0%, rgba(255, 255, 255, 0) 62%);
 			}
 
 			.fm-hero__inner {
@@ -685,9 +691,9 @@ const nav = [
 			.fm-hero__art {
 				position: absolute;
 				z-index: 1;
-				top: -6.8vw;
-				right: -9vw;
-				width: 64vw;
+				top: 0;
+				right: 0;
+				width: 47.9vw;
 				pointer-events: none;
 			}
 
@@ -695,29 +701,7 @@ const nav = [
 				display: block;
 				width: 100%;
 				height: auto;
-			}
-
-			.fm-float {
-				position: absolute;
-				width: 9.1%;
-				height: auto;
-			}
-
-			.fm-float--1 {
-				left: 37%;
-				top: 27.5%;
-			}
-			.fm-float--2 {
-				left: 56.5%;
-				top: 28.5%;
-			}
-			.fm-float--3 {
-				left: 75%;
-				top: 27.5%;
-			}
-			.fm-float--4 {
-				left: 48%;
-				top: 62%;
+				mix-blend-mode: multiply;
 			}
 
 			/* ---------------- Clients + stats ---------------- */
@@ -1100,9 +1084,9 @@ const nav = [
 
 			.fm-cta__person {
 				position: absolute;
-				left: 19%;
+				left: 12%;
 				bottom: 0;
-				width: 29%;
+				width: 30%;
 				height: auto;
 				filter: drop-shadow(0 30px 40px rgba(2, 20, 70, 0.18));
 			}
@@ -1388,14 +1372,6 @@ const nav = [
 			}
 
 			/* ---------------- Responsive ---------------- */
-			@media (min-width: 1920px) {
-				.fm-hero__art {
-					width: 1229px;
-					top: -130px;
-					right: calc(50vw - 1133px);
-				}
-			}
-
 			@media (max-width: 1280px) {
 				.fm-nav {
 					gap: 22px;
@@ -1438,7 +1414,7 @@ const nav = [
 				.fm-cta__blob {
 					aspect-ratio: auto;
 					padding: 56px 48px;
-					background: #0a53f5 url("/assets/bg1.png") center / cover no-repeat;
+					background: linear-gradient(140deg, #1a63ff 0%, #0a4bf0 55%, #0040d0 100%);
 				}
 
 				.fm-cta__bg {
@@ -1471,6 +1447,7 @@ const nav = [
 				.fm-hero {
 					display: flex;
 					flex-direction: column;
+					min-height: 0;
 					padding-top: clamp(120px, 15vw, 160px);
 					padding-bottom: 24px;
 				}
@@ -1488,12 +1465,8 @@ const nav = [
 					position: relative;
 					top: auto;
 					right: auto;
-					width: 100%;
-					margin: 24px 0 0;
-				}
-
-				.fm-float {
-					display: none;
+					width: 100vw;
+					margin: 24px 0 0 calc(50% - 50vw);
 				}
 
 				.fm-clients__row {
@@ -1534,13 +1507,9 @@ const nav = [
 					border-radius: 16px;
 				}
 
-				.fm-services__grid {
-					grid-template-columns: 1fr;
-				}
-
 				.fm-service {
-					min-height: 300px;
-					aspect-ratio: 439 / 340;
+					min-height: 250px;
+					aspect-ratio: 439 / 300;
 				}
 
 				.fm-footer__grid {
@@ -1563,7 +1532,7 @@ const nav = [
 				}
 
 				.fm-h1 {
-					font-size: clamp(38px, 11.5vw, 54px);
+					font-size: clamp(34px, 10vw, 46px);
 				}
 
 				.fm-eyebrow {
@@ -1603,6 +1572,10 @@ const nav = [
 
 				.fm-perform::before {
 					padding: 2px;
+				}
+
+				.fm-services__grid {
+					grid-template-columns: 1fr;
 				}
 
 				.fm-footer__grid {
@@ -1731,6 +1704,12 @@ const nav = [
 		</script>
 	</body>
 </html>
+
+
+
+
+
+
 
 
 
